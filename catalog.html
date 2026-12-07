@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог учебного интернет-магазина: товары, категории и фильтры.">
+  <title>Каталог — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярное</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Каталог</span>
+    </nav>
+
+    <section class="section">
+      <h1 class="section__title">Каталог товаров</h1>
+      <p class="section__description">Выберите подходящий товар и перейдите к подробному описанию.</p>
+    </section>
+
+    <section class="catalog-layout" aria-label="Каталог товаров">
+      <aside class="catalog-filters">
+        <h2 class="catalog-filters__title">Фильтры</h2>
+        <form class="catalog-filters__form" action="catalog.html" method="get">
+          <fieldset class="catalog-filters__group">
+            <legend class="catalog-filters__legend">Категория</legend>
+            <label class="catalog-filters__option"><input type="checkbox" name="category" value="popular"> Популярные</label>
+            <label class="catalog-filters__option"><input type="checkbox" name="category" value="new"> Новинки</label>
+            <label class="catalog-filters__option"><input type="checkbox" name="category" value="discount"> Со скидкой</label>
+          </fieldset>
+          <fieldset class="catalog-filters__group">
+            <legend class="catalog-filters__legend">Цена</legend>
+            <label class="catalog-filters__label" for="price-from">От, ₽</label>
+            <input class="catalog-filters__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
+            <label class="catalog-filters__label" for="price-to">До, ₽</label>
+            <input class="catalog-filters__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+          </fieldset>
+          <button class="button button--primary" type="submit">Применить</button>
+        </form>
+      </aside>
+
+      <section class="catalog-products">
+        <h2 class="catalog-products__title">Все товары</h2>
+        <div class="products-grid">
+          <article class="product-card">
+            <span class="product-card__badge">Хит</span>
+            <div class="product-card__content">
+              <h3 class="product-card__title">Товар 1</h3>
+              <p class="product-card__description">Универсальный товар для повседневного использования.</p>
+              <p class="product-card__price">1 000 ₽</p>
+              <div class="product-card__actions">
+                <a class="button button--primary" href="product.html">Подробнее</a>
+                <a class="button button--secondary" href="order.html">Заказать</a>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <span class="product-card__badge product-card__badge--new">Новинка</span>
+            <div class="product-card__content">
+              <h3 class="product-card__title">Товар 2</h3>
+              <p class="product-card__description">Практичное решение с лаконичным дизайном.</p>
+              <p class="product-card__price">1 500 ₽</p>
+              <div class="product-card__actions">
+                <a class="button button--primary" href="product.html">Подробнее</a>
+                <a class="button button--secondary" href="order.html">Заказать</a>
+              </div>
+            </div>
+          </article>
+          <article class="product-card product-card--discount">
+            <span class="product-card__badge product-card__badge--discount">Скидка</span>
+            <div class="product-card__content">
+              <h3 class="product-card__title">Товар 3</h3>
+              <p class="product-card__description">Выгодный вариант с необходимым набором функций.</p>
+              <p class="product-card__price">2 000 ₽</p>
+              <div class="product-card__actions">
+                <a class="button button--primary" href="product.html">Подробнее</a>
+                <a class="button button--secondary" href="order.html">Заказать</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__copyright">© 2026 ShopProject. Учебный проект.</p>
+      <nav class="site-footer__nav" aria-label="Дополнительная навигация">
+        <a class="site-footer__link" href="contacts.html">Контакты</a>
+        <a class="site-footer__link" href="order.html">Оформить заявку</a>
+      </nav>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+</body>
+</html>

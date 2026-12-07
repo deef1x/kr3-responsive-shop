@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Главная страница учебного интернет-магазина: популярные товары, преимущества и оформление заявки.">
+  <title>Главная — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#popular">Популярное</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="hero">
+      <p class="hero__eyebrow">ShopProject · учебный интернет-магазин</p>
+      <h1 class="hero__title">Находите то, что подходит именно вам</h1>
+      <p class="hero__description">Демонстрационный каталог товаров с подробными характеристиками и удобной формой заявки.</p>
+      <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+    </section>
+
+    <section class="section" id="advantages">
+      <h2 class="section__title">Почему выбирают наш магазин</h2>
+      <div class="advantages-grid">
+        <article class="advantage-card">
+          <h3 class="advantage-card__title">Понятный выбор</h3>
+          <p class="advantage-card__text">У товаров есть описание, цена и характеристики.</p>
+        </article>
+        <article class="advantage-card">
+          <h3 class="advantage-card__title">Подробная информация</h3>
+          <p class="advantage-card__text">Можно открыть отдельную страницу товара и изучить таблицу характеристик.</p>
+        </article>
+        <article class="advantage-card">
+          <h3 class="advantage-card__title">Удобная заявка</h3>
+          <p class="advantage-card__text">Оставьте контактные данные через форму на сайте.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="popular">
+      <div class="section__heading">
+        <div>
+          <p class="section__eyebrow">Наш выбор</p>
+          <h2 class="section__title">Популярные товары</h2>
+        </div>
+        <a class="text-link" href="catalog.html">Весь каталог →</a>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card product-card--featured">
+          <span class="product-card__badge">Хит</span>
+          <div class="product-card__content">
+            <h3 class="product-card__title">Товар 1</h3>
+            <p class="product-card__description">Универсальный товар для повседневного использования.</p>
+            <p class="product-card__price">1 000 ₽</p>
+            <div class="product-card__actions">
+              <a class="button button--primary" href="product.html">Подробнее</a>
+              <button class="button button--secondary product-card__button" type="button" data-product="Товар 1">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="product-card__badge product-card__badge--new">Новинка</span>
+          <div class="product-card__content">
+            <h3 class="product-card__title">Товар 2</h3>
+            <p class="product-card__description">Практичное решение с лаконичным дизайном.</p>
+            <p class="product-card__price">1 500 ₽</p>
+            <div class="product-card__actions">
+              <a class="button button--primary" href="product.html">Подробнее</a>
+              <button class="button button--secondary product-card__button" type="button" data-product="Товар 2">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card product-card--discount">
+          <span class="product-card__badge product-card__badge--discount">Скидка</span>
+          <div class="product-card__content">
+            <h3 class="product-card__title">Товар 3</h3>
+            <p class="product-card__description">Выгодный вариант с необходимым набором функций.</p>
+            <p class="product-card__price">2 000 ₽</p>
+            <div class="product-card__actions">
+              <a class="button button--primary" href="product.html">Подробнее</a>
+              <button class="button button--secondary product-card__button" type="button" data-product="Товар 3">Заказать</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="info-panel">
+      <h2 class="info-panel__title">Нужна помощь с выбором?</h2>
+      <p class="info-panel__text">Посмотрите характеристики товара или оставьте заявку — мы свяжемся с вами.</p>
+      <a class="button button--primary" href="order.html">Оставить заявку</a>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <p class="site-footer__copyright">© 2026 ShopProject. Учебный проект.</p>
+      <nav class="site-footer__nav" aria-label="Дополнительная навигация">
+        <a class="site-footer__link" href="contacts.html">Контакты</a>
+        <a class="site-footer__link" href="order.html">Оформить заявку</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <div class="order-dialog__header">
+      <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+      <button class="order-dialog__close" id="close-order-dialog" type="button" aria-label="Закрыть окно">×</button>
+    </div>
+    <form class="order-form" id="order-form" action="#" method="post" novalidate>
+      <input id="selected-product" name="product" type="hidden">
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-name">Имя</label>
+        <input class="order-form__input" id="order-name" name="name" type="text" minlength="2" autocomplete="given-name" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-email">E-mail</label>
+        <input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" placeholder="example@mail.ru" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-phone">Телефон</label>
+        <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-comment">Комментарий</label>
+        <textarea class="order-form__input order-form__input--textarea" id="order-comment" name="comment" rows="3"></textarea>
+      </div>
+      <label class="order-form__checkbox">
+        <input name="agreement" type="checkbox" required>
+        <span>Я согласен на обработку данных</span>
+      </label>
+      <div class="order-form__actions">
+        <button class="button button--primary" type="submit">Отправить заявку</button>
+        <button class="button button--secondary" id="cancel-order-dialog" type="button">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="success-message" id="success-message" role="status" hidden>Заявка успешно оформлена! Это демонстрационная форма, данные не отправляются на сервер.</p>
+  <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+</body>
+</html>
