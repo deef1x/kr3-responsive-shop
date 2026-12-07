@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Контактная информация и способы связи с учебным интернет-магазином ShopProject.">
   <title>Контакты — ShopProject</title>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+        <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+        <span class="site-nav__toggle-text">Меню</span>
+      </button>
       <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
+        <ul class="site-nav__list" id="site-nav-list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
@@ -26,10 +33,10 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__separator">/</span>
+      <span class="breadcrumbs__separator" aria-hidden="true">/</span>
       <span class="breadcrumbs__current" aria-current="page">Контакты</span>
     </nav>
 
@@ -52,9 +59,38 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="feedback-title">
+      <h2 class="section__title" id="feedback-title">Форма обратной связи</h2>
+      <p class="section__description">Напишите нам — это демонстрационная форма, данные не отправляются на сервер.</p>
+      <form class="order-form order-form--page" id="contact-form" action="#" method="post" novalidate data-validate data-success="contact-success">
+        <p class="order-form__note">Поля, отмеченные звёздочкой (<span aria-hidden="true">*</span>), обязательны для заполнения.</p>
+        <div class="order-form__field">
+          <label class="order-form__label" for="contact-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+          <input class="order-form__input" id="contact-name" name="name" type="text" minlength="2" autocomplete="given-name" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="contact-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
+          <input class="order-form__input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field order-form__field--wide">
+          <label class="order-form__label" for="contact-message">Сообщение <span class="order-form__required" aria-hidden="true">*</span></label>
+          <textarea class="order-form__input order-form__input--textarea" id="contact-message" name="message" rows="5" required></textarea>
+        </div>
+        <label class="order-form__checkbox">
+          <input name="agreement" type="checkbox" required>
+          <span>Я согласен на обработку данных</span>
+        </label>
+        <div class="order-form__actions">
+          <button class="button button--primary" type="submit">Отправить сообщение</button>
+          <button class="button button--secondary" type="reset">Очистить</button>
+        </div>
+      </form>
+      <p class="success-message" id="contact-success" role="status" hidden>Сообщение отправлено! Это демонстрационная форма, данные не отправляются на сервер.</p>
+    </section>
+
     <section class="info-panel">
-      <h2 class="info-panel__title">Остались вопросы?</h2>
-      <p class="info-panel__text">Перейдите к форме и оставьте заявку — это демонстрационная форма без отправки на сервер.</p>
+      <h2 class="info-panel__title">Хотите заказать товар?</h2>
+      <p class="info-panel__text">Перейдите к форме заявки и выберите нужный товар — это демонстрационная форма без отправки на сервер.</p>
       <a class="button button--primary" href="order.html">Перейти к заявке</a>
     </section>
   </main>

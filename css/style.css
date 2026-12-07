@@ -481,7 +481,7 @@ textarea:focus-visible {
   font-weight: 800;
 }
 
-.table-wrap {
+.table-wrapper {
   overflow-x: auto;
 }
 

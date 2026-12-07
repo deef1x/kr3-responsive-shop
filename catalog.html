@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Каталог учебного интернет-магазина: товары, категории и фильтры.">
   <title>Каталог — ShopProject</title>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+        <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+        <span class="site-nav__toggle-text">Меню</span>
+      </button>
       <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
+        <ul class="site-nav__list" id="site-nav-list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
@@ -26,9 +33,10 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__separator" aria-hidden="true">/</span>
       <span class="breadcrumbs__current" aria-current="page">Каталог</span>
     </nav>
 
@@ -38,24 +46,27 @@
     </section>
 
     <section class="catalog-layout" aria-label="Каталог товаров">
-      <aside class="catalog-filters">
+      <aside class="catalog-filters" aria-label="Фильтры каталога">
         <h2 class="catalog-filters__title">Фильтры</h2>
-        <form class="catalog-filters__form" action="catalog.html" method="get">
-          <fieldset class="catalog-filters__group">
-            <legend class="catalog-filters__legend">Категория</legend>
-            <label class="catalog-filters__option"><input type="checkbox" name="category" value="popular"> Популярные</label>
-            <label class="catalog-filters__option"><input type="checkbox" name="category" value="new"> Новинки</label>
-            <label class="catalog-filters__option"><input type="checkbox" name="category" value="discount"> Со скидкой</label>
-          </fieldset>
-          <fieldset class="catalog-filters__group">
-            <legend class="catalog-filters__legend">Цена</legend>
-            <label class="catalog-filters__label" for="price-from">От, ₽</label>
-            <input class="catalog-filters__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
-            <label class="catalog-filters__label" for="price-to">До, ₽</label>
-            <input class="catalog-filters__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
-          <button class="button button--primary" type="submit">Применить</button>
-        </form>
+        <button class="button button--secondary catalog-filters__toggle" type="button" aria-expanded="false" aria-controls="catalog-filters-body">Фильтры</button>
+        <div class="catalog-filters__body" id="catalog-filters-body">
+          <form class="catalog-filters__form" aria-label="Параметры фильтра" action="catalog.html" method="get">
+            <fieldset class="catalog-filters__group">
+              <legend class="catalog-filters__legend">Категория</legend>
+              <label class="catalog-filters__option"><input type="checkbox" name="category" value="popular"> Популярные</label>
+              <label class="catalog-filters__option"><input type="checkbox" name="category" value="new"> Новинки</label>
+              <label class="catalog-filters__option"><input type="checkbox" name="category" value="discount"> Со скидкой</label>
+            </fieldset>
+            <fieldset class="catalog-filters__group">
+              <legend class="catalog-filters__legend">Цена</legend>
+              <label class="catalog-filters__label" for="price-from">От, ₽</label>
+              <input class="catalog-filters__input" id="price-from" name="price-from" type="number" inputmode="numeric" min="0" placeholder="0">
+              <label class="catalog-filters__label" for="price-to">До, ₽</label>
+              <input class="catalog-filters__input" id="price-to" name="price-to" type="number" inputmode="numeric" min="0" placeholder="5000">
+            </fieldset>
+            <button class="button button--primary" type="submit">Применить</button>
+          </form>
+        </div>
       </aside>
 
       <section class="catalog-products">
@@ -63,37 +74,82 @@
         <div class="products-grid">
           <article class="product-card">
             <span class="product-card__badge">Хит</span>
+            <picture>
+              <source type="image/webp"
+                      srcset="images/product-1-480.webp 480w,
+                      images/product-1-640.webp 640w,
+                      images/product-1-960.webp 960w"
+                      sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 24px), (max-width: 1231px) calc((100vw - 384px) / 3), 283px">
+              <img class="product-card__image"
+                   src="images/product-1-640.jpg"
+                   srcset="images/product-1-480.jpg 480w,
+                      images/product-1-640.jpg 640w,
+                      images/product-1-960.jpg 960w"
+                   sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 24px), (max-width: 1231px) calc((100vw - 384px) / 3), 283px"
+                   alt="Товар 1: синяя подарочная коробка с жёлтой лентой"
+                   width="640" height="480" loading="lazy">
+            </picture>
             <div class="product-card__content">
               <h3 class="product-card__title">Товар 1</h3>
               <p class="product-card__description">Универсальный товар для повседневного использования.</p>
               <p class="product-card__price">1 000 ₽</p>
               <div class="product-card__actions">
                 <a class="button button--primary" href="product.html">Подробнее</a>
-                <a class="button button--secondary" href="order.html">Заказать</a>
+                <a class="button button--secondary" href="order.html?product=%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%201">Заказать</a>
               </div>
             </div>
           </article>
           <article class="product-card">
             <span class="product-card__badge product-card__badge--new">Новинка</span>
+            <picture>
+              <source type="image/webp"
+                      srcset="images/product-2-480.webp 480w,
+                      images/product-2-640.webp 640w,
+                      images/product-2-960.webp 960w"
+                      sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 24px), (max-width: 1231px) calc((100vw - 384px) / 3), 283px">
+              <img class="product-card__image"
+                   src="images/product-2-640.jpg"
+                   srcset="images/product-2-480.jpg 480w,
+                      images/product-2-640.jpg 640w,
+                      images/product-2-960.jpg 960w"
+                   sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 24px), (max-width: 1231px) calc((100vw - 384px) / 3), 283px"
+                   alt="Товар 2: зелёные накладные наушники"
+                   width="640" height="480" loading="lazy">
+            </picture>
             <div class="product-card__content">
               <h3 class="product-card__title">Товар 2</h3>
               <p class="product-card__description">Практичное решение с лаконичным дизайном.</p>
               <p class="product-card__price">1 500 ₽</p>
               <div class="product-card__actions">
                 <a class="button button--primary" href="product.html">Подробнее</a>
-                <a class="button button--secondary" href="order.html">Заказать</a>
+                <a class="button button--secondary" href="order.html?product=%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%202">Заказать</a>
               </div>
             </div>
           </article>
           <article class="product-card product-card--discount">
             <span class="product-card__badge product-card__badge--discount">Скидка</span>
+            <picture>
+              <source type="image/webp"
+                      srcset="images/product-3-480.webp 480w,
+                      images/product-3-640.webp 640w,
+                      images/product-3-960.webp 960w"
+                      sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 24px), (max-width: 1231px) calc((100vw - 384px) / 3), 283px">
+              <img class="product-card__image"
+                   src="images/product-3-640.jpg"
+                   srcset="images/product-3-480.jpg 480w,
+                      images/product-3-640.jpg 640w,
+                      images/product-3-960.jpg 960w"
+                   sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 24px), (max-width: 1231px) calc((100vw - 384px) / 3), 283px"
+                   alt="Товар 3: наручные часы с красным корпусом"
+                   width="640" height="480" loading="lazy">
+            </picture>
             <div class="product-card__content">
               <h3 class="product-card__title">Товар 3</h3>
               <p class="product-card__description">Выгодный вариант с необходимым набором функций.</p>
               <p class="product-card__price">2 000 ₽</p>
               <div class="product-card__actions">
                 <a class="button button--primary" href="product.html">Подробнее</a>
-                <a class="button button--secondary" href="order.html">Заказать</a>
+                <a class="button button--secondary" href="order.html?product=%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%203">Заказать</a>
               </div>
             </div>
           </article>
